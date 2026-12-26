@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+Documentation only: the README no longer says that the package is not published.
+
 ## 0.1.0
 
 First release.
