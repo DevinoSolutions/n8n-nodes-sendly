@@ -147,15 +147,6 @@ npm run dev      # starts a local n8n with the node loaded
 
 The tests never touch the network: every Sendly response is a canned answer, and each test checks the exact request the node sends.
 
-## Publishing (owner step)
-
-The package is built and tested but not published. These steps remain, and each needs the owner:
-
-1. **Public GitHub repository** `DevinoSolutions/n8n-nodes-sendly` (MIT), matching `repository` in `package.json`. n8n checks that the npm package links to a real public repository.
-2. **npm token**: for the first release only, a short-lived granular npm token with publish rights, stored as the `NPM_TOKEN` repository secret. npm cannot attach a trusted publisher to a package that does not exist yet.
-3. **Provenance publish**: push a version tag (for example `0.1.0`); `.github/workflows/publish.yml` publishes with an npm provenance statement, which n8n requires for verified nodes since May 1, 2026. Then configure npm Trusted Publishing for `publish.yml`, delete the `NPM_TOKEN` secret and revoke the token.
-4. **n8n verification**: submit the published package in the [n8n Creator Portal](https://creators.n8n.io/nodes) so it becomes installable from the nodes panel and on n8n Cloud.
-
 ## Resources
 
 - [n8n community nodes documentation](https://docs.n8n.io/integrations/#community-nodes)
